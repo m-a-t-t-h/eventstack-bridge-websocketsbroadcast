@@ -4,7 +4,7 @@ use Illuminate\Console\Command;
 use Matth\EventStack\Services\Common\RabbitMqLog;
 use Matth\EventStack\Services\Common\RabbitMq\Queue;
 use Matth\EventStack\Services\Common\RabbitMq\Stream;
-use Matth\EventStack\Bridge\PhoneTrack\WebSocketBroadcastGuids;
+use Matth\EventStack\Bridge\WebSocketBroadcast\WebSocketBroadcastGuids;
 use Matth\EventStack\Bridge\WebSocketBroadcast\Events\RabbitMqLogMessageEvent;
 
 
