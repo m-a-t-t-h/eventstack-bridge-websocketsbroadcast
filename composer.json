@@ -1,0 +1,38 @@
+{
+  "name":              "m-a-t-t-h/eventstack-websockets-broadcast",
+  "version":           "0.1.1",
+  "authors":           [
+    {
+      "name":  "Matt Hoskison",
+      "email": "matt@hoskison.uk"
+    }
+  ],
+  "autoload":          {
+    "psr-4": {
+      "Matth\\EventStack\\Bridge\\WebSocketBroadcast\\": "./src"
+    }
+  },
+  "repositories":      [
+    {
+      "type": "git",
+      "url":  "https://github.com/m-a-t-t-h/eventstack-common"
+    }
+  ],
+  "require":           {
+    "php":                         "^8.5",
+    "vlucas/phpdotenv":            "^5.8",
+    "comlaude/laravel-amqp":       "^2.3",
+    "m-a-t-t-h/eventstack-common": "*"
+  },
+  "extra":             {
+    "laravel": {
+      "providers": [
+        "\\Matth\\EventStack\\Bridge\\WebSocketBroadcast\\WebSocketBroadcastProvider"
+      ]
+    }
+  },
+  "minimum-stability": "dev",
+  "require-dev":       {
+    "laravel/laravel": "^13"
+  }
+}

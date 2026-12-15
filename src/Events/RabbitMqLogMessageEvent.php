@@ -1,0 +1,27 @@
+<?php namespace Matth\EventStack\Bridge\WebSocketBroadcast\Events;
+
+class RabbitMqLogMessageEvent extends WebsocketMessage
+{
+    public string $job_guid;
+    public        $payload;
+    public array  $headers;
+
+    public function __construct(string $content_type, $payload, array $headers)
+    {
+        $this->payload = $payload;
+        $this->headers = $headers;
+        $this->timestamp = $this->headers["timestamp"];
+        $this->hostname  = $this->headers["hostname"];
+    }
+
+    public function broadcastWith(): array
+    {
+        return [
+            'text'     => "Broadcast message",
+            "hostname" => $this->hostname,
+            "job_guid" => $this->job_guid,
+            "payload"  => $this->payload,
+            "headers"  => $this->headers,
+        ];
+    }
+}

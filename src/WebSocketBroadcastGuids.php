@@ -1,0 +1,8 @@
+<?php namespace Matth\EventStack\Bridge\PhoneTrack;
+
+use Matth\EventStack\DTOs\MagicGuids;
+
+class WebSocketBroadcastGuids extends MagicGuids
+{
+    public const LISTENER_STARTUP = "01a256e1-06bd-72eb-8006-000000000001";
+}
