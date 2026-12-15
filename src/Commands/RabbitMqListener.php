@@ -9,7 +9,7 @@ use Matth\EventStack\Bridge\PhoneTrack\WebSocketBroadcastGuids;
 use Matth\EventStack\Bridge\WebSocketBroadcast\Events\RabbitMqLogMessageEvent;
 
 
-class Dump extends Command
+class RabbitMqListener extends Command
 {
     use \Matth\EventStack\Services\Common\UsesRabbitMq;
 
@@ -19,7 +19,6 @@ class Dump extends Command
     {
         $queue     = $this->option("queue");
         $stream    = $this->option("stream");
-        $broadcast = $this->option("broadcast-websockets");
 
         if (!$queue && !$stream) {
             $this->error("Must specify one or t'tother of --stream= or --queue=");
