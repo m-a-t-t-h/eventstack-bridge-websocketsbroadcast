@@ -1,4 +1,4 @@
-<?php namespace Matth\EventStack\Bridge\PhoneTrack;
+<?php namespace Matth\EventStack\Bridge\WebSocketBroadcast;
 
 use Matth\EventStack\DTOs\MagicGuids;
 

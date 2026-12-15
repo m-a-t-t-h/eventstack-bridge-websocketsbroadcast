@@ -1,7 +1,6 @@
 <?php namespace Matth\EventStack\Bridge\WebSocketBroadcast\Commands;
 
 use Illuminate\Console\Command;
-use Matth\EventStack\DTOs\MagicGuids;
 use Matth\EventStack\Services\Common\RabbitMqLog;
 use Matth\EventStack\Services\Common\RabbitMq\Queue;
 use Matth\EventStack\Services\Common\RabbitMq\Stream;
