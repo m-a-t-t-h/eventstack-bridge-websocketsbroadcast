@@ -8,9 +8,12 @@ class RabbitMqLogMessageEvent extends WebsocketMessage
 
     public function __construct(string $content_type, $payload, array $headers)
     {
-        $this->payload = $payload;
-        $this->headers = $headers;
-        $this->timestamp = $this->headers["timestamp"];
+        $this->payload  = $payload;
+        $this->headers  = $headers;
+        $this->job_guid = "";
+
+
+        $this->timestamp = $this->headers["timestamp_str"];
         $this->hostname  = $this->headers["hostname"];
     }
 

@@ -52,7 +52,7 @@ class RabbitMqListener extends Command
                 }
             }
 
-            event(new RabbitMqLogMessageEvent($content_type, $headers, $body));
+            event(new RabbitMqLogMessageEvent($content_type, $body, $headers));
         });
     }
 }
