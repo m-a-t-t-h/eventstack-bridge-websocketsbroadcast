@@ -11,16 +11,18 @@ class RabbitMqLogMessageEvent extends WebsocketMessage
         $this->payload  = $payload;
         $this->headers  = $headers;
         $this->job_guid = "";
-
-
         $this->timestamp = $this->headers["timestamp_str"];
         $this->hostname  = $this->headers["hostname"];
+    }
+
+    public function broadcastAs() {
+        return "RabbitMqLogMessageEvent";
     }
 
     public function broadcastWith(): array
     {
         return [
-            'text'     => "Broadcast message",
+            'text'     => $this->payload,
             "hostname" => $this->hostname,
             "job_guid" => $this->job_guid,
             "payload"  => $this->payload,
