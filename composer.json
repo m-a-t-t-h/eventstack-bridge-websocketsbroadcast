@@ -14,6 +14,10 @@
   },
   "repositories":      [
     {
+      "type": "path",
+      "url":  "../../../packages/m-a-t-t-h/eventstack-common"
+    },
+    {
       "type": "git",
       "url":  "https://github.com/m-a-t-t-h/eventstack-common"
     }

@@ -1,6 +1,6 @@
 <?php namespace Matth\EventStack\Bridge\WebSocketBroadcast;
 
-use Matth\EventStack\DTOs\MagicGuids;
+use Matth\EventStack\Common\DTO\MagicGuids;
 
 class WebSocketBroadcastGuids extends MagicGuids
 {

@@ -1,23 +1,27 @@
 <?php namespace Matth\EventStack\Bridge\WebSocketBroadcast\Commands;
 
-use Illuminate\Console\Command;
-use Matth\EventStack\Services\Common\RabbitMqLog;
-use Matth\EventStack\Services\Common\RabbitMq\Queue;
-use Matth\EventStack\Services\Common\RabbitMq\Stream;
+use Matth\EventStack\Common\Services\EventStack;
+use Matth\EventStack\Common\Services\UsesRabbitMq;
+use Matth\EventStack\Common\Services\RabbitMq\Queue;
+use Matth\EventStack\Common\Services\RabbitMq\Stream;
+use Matth\EventStack\Common\Services\ArtisanListener;
 use Matth\EventStack\Bridge\WebSocketBroadcast\WebSocketBroadcastGuids;
 use Matth\EventStack\Bridge\WebSocketBroadcast\Events\RabbitMqLogMessageEvent;
 
 
-class RabbitMqListener extends Command
+class RabbitMqListener extends ArtisanListener
 {
-    use \Matth\EventStack\Services\Common\UsesRabbitMq;
+    use UsesRabbitMq;
+
+    public string $service_name = "websockets";
 
     protected $signature = "eventstack:bridge:websocketbroadcast {--queue=} {--stream=s-eventstack-logs} {--nojson}";
 
     public function handle()
     {
-        $queue     = $this->option("queue");
-        $stream    = $this->option("stream");
+        $hostname = trim(`hostname`);
+        $queue    = $this->option("queue");
+        $stream   = $this->option("stream");
 
         if (!$queue && !$stream) {
             $this->error("Must specify one or t'tother of --stream= or --queue=");
@@ -38,21 +42,40 @@ class RabbitMqListener extends Command
             $what   = "--stream=$stream";
         }
 
-        RabbitMqLog::text(guid: WebSocketBroadcastGuids::LISTENER_STARTUP, msg: "startup: eventstack:bridge:websocketbroadcast $what");
+        //RabbitMqLog::text(guid: WebSocketBroadcastGuids::LISTENER_STARTUP, msg: "startup: eventstack:bridge:websocketbroadcast $what");
 
-        $source->listen(function ($body, $headers) {
+        EventStack::logServiceStartup(WebSocketBroadcastGuids::LISTENER_STARTUP, "websockets", EventStack::SERVICESTARTUP, hostname: $hostname);
 
-            $content_type = "text/plain";
-            if (array_key_exists("content_type", $headers)) {
-                $content_type = $headers["content_type"];
-                switch ($content_type) {
-                    case "application/json":
-                        if ($this->option("nojson")) return;
-                        break;
-                }
+
+        $continue = TRUE;
+        do {
+            try {
+                $this->assertThat($this->service_name, -1)->CanRunOn($hostname);
+
+                print "Listening ...\n";
+                $source->listen(function ($body, $headers) {
+
+                    $content_type = "text/plain";
+                    if (array_key_exists("content_type", $headers)) {
+                        $content_type = $headers["content_type"];
+                        switch ($content_type) {
+                            case "application/json":
+                                if ($this->option("nojson")) return;
+                                break;
+                        }
+                    }
+
+                    event(new RabbitMqLogMessageEvent($content_type, $body, $headers));
+                }, timeout:  \Matth\EventStack\Common\Services\EventStack::LOOP_INTERVAL);
             }
-
-            event(new RabbitMqLogMessageEvent($content_type, $body, $headers));
-        });
+            catch (\Matth\EventStack\Common\Exceptions\InvalidPlacementException $e) {
+                print "Placement of " . $this->service_name . " on " . $hostname . " rejected\n";
+                $continue = false;
+            }
+            catch (\Exception $e) {
+                $this->error("OOPS: " . $e->getMessage());
+                $continue = false;
+            }
+        } while ($continue);
     }
 }

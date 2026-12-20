@@ -1,7 +1,7 @@
 <?php namespace Matth\EventStack\Bridge\WebSocketBroadcast;
 
 use Illuminate\Support\ServiceProvider;
-use Matth\EventStack\Services\Common\UsesRabbitMq;
+use Matth\EventStack\Common\Services\UsesRabbitMq;
 use Matth\EventStack\Bridge\WebSocketBroadcast\Commands\RabbitMqListener;
 
 /**
