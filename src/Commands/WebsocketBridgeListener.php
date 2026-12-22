@@ -1,27 +1,31 @@
 <?php namespace Matth\EventStack\Bridge\WebSocketBroadcast\Commands;
 
+use Exception;
+use Illuminate\Support\Str;
 use Matth\EventStack\Common\Services\EventStack;
 use Matth\EventStack\Common\Services\UsesRabbitMq;
 use Matth\EventStack\Common\Services\RabbitMq\Queue;
 use Matth\EventStack\Common\Services\RabbitMq\Stream;
 use Matth\EventStack\Common\Services\ArtisanListener;
+use Matth\EventStack\Common\Exceptions\ReverbServerDown;
+use Matth\EventStack\Common\Exceptions\InvalidPlacementException;
 use Matth\EventStack\Bridge\WebSocketBroadcast\WebSocketBroadcastGuids;
 use Matth\EventStack\Bridge\WebSocketBroadcast\Events\RabbitMqLogMessageEvent;
 
 
-class RabbitMqListener extends ArtisanListener
+class WebsocketBridgeListener extends ArtisanListener
 {
     use UsesRabbitMq;
 
+    protected $signature = "eventstack:bridge:websocketbroadcast {--queue=} {--stream=s-eventstack-logs} {--nojson}";
+    protected const string SERVICE_GUID = WebSocketBroadcastGuids::SERVICE_GUID;
+    protected const int    LOOP_TIMEOUT = 15;
     public string $service_name = "websockets";
 
-    protected $signature = "eventstack:bridge:websocketbroadcast {--queue=} {--stream=s-eventstack-logs} {--nojson}";
-
-    public function handle()
+    protected function init()
     {
-        $hostname = trim(`hostname`);
-        $queue    = $this->option("queue");
-        $stream   = $this->option("stream");
+        $queue  = $this->option("queue");
+        $stream = $this->option("stream");
 
         if (!$queue && !$stream) {
             $this->error("Must specify one or t'tother of --stream= or --queue=");
@@ -34,13 +38,42 @@ class RabbitMqListener extends ArtisanListener
         if ($queue) {
             $this->info("Listening for messages on queue $queue");
             $source = new Queue($queue);
-            $what   = "--queue=$queue";
         }
         if ($stream) {
             $this->info("Listening for messages on stream $stream");
             $source = new Stream($stream);
-            $what   = "--stream=$stream";
         }
+
+        $this->source = $source;
+    }
+
+    protected function onMessage(array $headers, mixed $payload, string $hostname)
+    {
+        $content_type = "text/plain";
+        if (array_key_exists("content_type", $headers)) {
+            $content_type = $headers["content_type"];
+            switch ($content_type) {
+                case "application/json":
+                    if ($this->option("nojson")) return;
+                    break;
+            }
+        }
+        try {
+            event(new RabbitMqLogMessageEvent($content_type, $payload, $headers));
+        }
+        catch (\Throwable $e) {
+            if (Str::contains($e->getMessage(), "cURL error 7: Failed to connect to")) {
+                $this->warn("Could not talk to reverb server");
+                throw new ReverbServerDown();
+            }
+            throw $e;
+        }
+    }
+
+    public function _handle()
+    {
+        $hostname = trim(`hostname`);
+
 
         //RabbitMqLog::text(guid: WebSocketBroadcastGuids::LISTENER_STARTUP, msg: "startup: eventstack:bridge:websocketbroadcast $what");
 
@@ -66,15 +99,15 @@ class RabbitMqListener extends ArtisanListener
                     }
 
                     event(new RabbitMqLogMessageEvent($content_type, $body, $headers));
-                }, timeout:  \Matth\EventStack\Common\Services\EventStack::LOOP_INTERVAL);
+                }, timeout: EventStack::LOOP_INTERVAL);
             }
-            catch (\Matth\EventStack\Common\Exceptions\InvalidPlacementException $e) {
+            catch (InvalidPlacementException $e) {
                 print "Placement of " . $this->service_name . " on " . $hostname . " rejected\n";
-                $continue = false;
+                $continue = FALSE;
             }
-            catch (\Exception $e) {
+            catch (Exception $e) {
                 $this->error("OOPS: " . $e->getMessage());
-                $continue = false;
+                $continue = FALSE;
             }
         } while ($continue);
     }

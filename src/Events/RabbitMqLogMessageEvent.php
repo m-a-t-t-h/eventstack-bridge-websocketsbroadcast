@@ -8,6 +8,7 @@ class RabbitMqLogMessageEvent extends WebsocketMessage
 
     public function __construct(string $content_type, $payload, array $headers)
     {
+        \Log::debug(__METHOD__);
         $this->payload   = $payload;
         $this->headers   = $headers;
         $this->job_guid  = "";

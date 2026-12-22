@@ -138,11 +138,11 @@
         },
         {
             "name": "m-a-t-t-h/eventstack-common",
-            "version": "0.1.2.x-dev",
+            "version": "dev-dev",
             "dist": {
                 "type": "path",
                 "url": "../../../packages/m-a-t-t-h/eventstack-common",
-                "reference": "9e4d4a49068107b49e239bac34761e99aa96f89f"
+                "reference": "16b71b5d360b8c918d484609511f946bedfdaf69"
             },
             "require": {
                 "comlaude/laravel-amqp": "^2.3",
@@ -406,12 +406,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpseclib/phpseclib.git",
-                "reference": "769d42ac1e7677f12bb9105574a80323f293cb95"
+                "reference": "56e80a321ec792b5b761c6efdadb2b1ba27edb90"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/769d42ac1e7677f12bb9105574a80323f293cb95",
-                "reference": "769d42ac1e7677f12bb9105574a80323f293cb95",
+                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/56e80a321ec792b5b761c6efdadb2b1ba27edb90",
+                "reference": "56e80a321ec792b5b761c6efdadb2b1ba27edb90",
                 "shasum": ""
             },
             "require": {
@@ -424,8 +424,8 @@
                 "ext-xml": "*",
                 "php-parallel-lint/php-parallel-lint": "1.4.0",
                 "phpstan/phpstan": "2.4.0",
-                "phpstan/phpstan-phpunit": "2.1.7",
-                "phpunit/phpunit": "13.5.1",
+                "phpstan/phpstan-phpunit": "2.1.11",
+                "phpunit/phpunit": "13.5.2",
                 "squizlabs/php_codesniffer": "4.0.4"
             },
             "suggest": {
@@ -515,7 +515,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-19T03:33:01+00:00"
+            "time": "2026-12-21T10:50:11+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -1947,12 +1947,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "49be9fa4207424902560070094aad8e81493caef"
+                "reference": "09afe3a063cc5f0aa5607c94329f9a8369859e77"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/49be9fa4207424902560070094aad8e81493caef",
-                "reference": "49be9fa4207424902560070094aad8e81493caef",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/09afe3a063cc5f0aa5607c94329f9a8369859e77",
+                "reference": "09afe3a063cc5f0aa5607c94329f9a8369859e77",
                 "shasum": ""
             },
             "require": {
@@ -2173,7 +2173,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-18T22:33:26+00:00"
+            "time": "2026-12-21T15:29:46+00:00"
         },
         {
             "name": "laravel/laravel",
@@ -2427,12 +2427,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
+                "reference": "ead25c20f826af2d6a40efd8ccc8ef8a0c38a6cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/ead25c20f826af2d6a40efd8ccc8ef8a0c38a6cc",
+                "reference": "ead25c20f826af2d6a40efd8ccc8ef8a0c38a6cc",
                 "shasum": ""
             },
             "require": {
@@ -2522,7 +2522,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T04:09:16+00:00"
+            "time": "2026-12-21T18:17:20+00:00"
         },
         {
             "name": "league/config",
@@ -2803,12 +2803,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/uri.git",
-                "reference": "07d37467c177c60c7845e3597073361c561d7c59"
+                "reference": "a4a1b47e83fd5e94b4e63b02941da10bcafd268e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/uri/zipball/07d37467c177c60c7845e3597073361c561d7c59",
-                "reference": "07d37467c177c60c7845e3597073361c561d7c59",
+                "url": "https://api.github.com/repos/thephpleague/uri/zipball/a4a1b47e83fd5e94b4e63b02941da10bcafd268e",
+                "reference": "a4a1b47e83fd5e94b4e63b02941da10bcafd268e",
                 "shasum": ""
             },
             "require": {
@@ -2895,7 +2895,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-16T20:29:07+00:00"
+            "time": "2026-12-20T14:34:49+00:00"
         },
         {
             "name": "league/uri-interfaces",
@@ -2903,12 +2903,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/uri-interfaces.git",
-                "reference": "9ec3229ecd73b0be2813594ae823a3d4e881f3a7"
+                "reference": "7c7d84f99d692d2269e11969d935af35a804148e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/uri-interfaces/zipball/9ec3229ecd73b0be2813594ae823a3d4e881f3a7",
-                "reference": "9ec3229ecd73b0be2813594ae823a3d4e881f3a7",
+                "url": "https://api.github.com/repos/thephpleague/uri-interfaces/zipball/7c7d84f99d692d2269e11969d935af35a804148e",
+                "reference": "7c7d84f99d692d2269e11969d935af35a804148e",
                 "shasum": ""
             },
             "require": {
@@ -2980,7 +2980,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-16T20:29:07+00:00"
+            "time": "2026-12-20T14:35:28+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -3094,12 +3094,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "718bd5fd3f78802fbaffa6dd045c5856cfa0f8f9"
+                "reference": "d24113dc478693d47aa7f0ad122b271447bf412a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/718bd5fd3f78802fbaffa6dd045c5856cfa0f8f9",
-                "reference": "718bd5fd3f78802fbaffa6dd045c5856cfa0f8f9",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/d24113dc478693d47aa7f0ad122b271447bf412a",
+                "reference": "d24113dc478693d47aa7f0ad122b271447bf412a",
                 "shasum": ""
             },
             "require": {
@@ -3189,7 +3189,7 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-18T22:35:22+00:00"
+            "time": "2026-12-21T14:16:05+00:00"
         },
         {
             "name": "nette/schema",
