@@ -77,7 +77,7 @@ class WebsocketBridgeListener extends ArtisanListener
 
         //RabbitMqLog::text(guid: WebSocketBroadcastGuids::LISTENER_STARTUP, msg: "startup: eventstack:bridge:websocketbroadcast $what");
 
-        EventStack::logServiceStartup(WebSocketBroadcastGuids::LISTENER_STARTUP, "websockets", EventStack::SERVICESTARTUP, hostname: $hostname);
+        EventStack::logServiceStatus(WebSocketBroadcastGuids::LISTENER_STARTUP, "websockets", EventStack::SERVICESTARTUP, hostname: $hostname);
 
 
         $continue = TRUE;
