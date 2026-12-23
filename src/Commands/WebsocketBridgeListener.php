@@ -17,9 +17,8 @@ class WebsocketBridgeListener extends ArtisanListener
 {
     use UsesRabbitMq;
 
-    protected $signature = "eventstack:bridge:websocketbroadcast {--queue=} {--stream=s-eventstack-logs} {--nojson}";
+    protected $signature = "eventstack:bridge:websocketbroadcast {--queue=} {--stream=s-eventstack-logs} {--nojson} {--timeout=10}";
     protected const string SERVICE_GUID = WebSocketBroadcastGuids::SERVICE_GUID;
-    protected const int    LOOP_TIMEOUT = 15;
     public string $service_name = "websockets";
 
     protected function init()
@@ -68,6 +67,12 @@ class WebsocketBridgeListener extends ArtisanListener
             }
             throw $e;
         }
+    }
+
+    protected function onLoopRestart():bool
+    {
+        ArtisanListener::printpid("WebsocketBridgeListener: onLoopRestart");
+        return false;
     }
 
     public function _handle()
