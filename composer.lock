@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "157699b2f09f668b143064c053ccbb82",
+    "content-hash": "5e4bb185c6c0db97fadc7607bc7e931f",
     "packages": [
         {
             "name": "comlaude/laravel-amqp",
@@ -141,10 +141,10 @@
         {
             "name": "m-a-t-t-h/eventstack-common",
             "version": "0.1.3",
-            "dist": {
-                "type": "path",
-                "url": "../../../packages/m-a-t-t-h/eventstack-common",
-                "reference": "7e686ed96817b78506eb2a7bc7f9cc67f7d943b9"
+            "source": {
+                "type": "git",
+                "url": "https://github.com/m-a-t-t-h/eventstack-common",
+                "reference": "fedf0f9a362fe3cb56b83a511a86d6dd1cdb6820"
             },
             "require": {
                 "comlaude/laravel-amqp": "^2.3.1",
@@ -184,9 +184,7 @@
             "keywords": [
                 "eventstack"
             ],
-            "transport-options": {
-                "relative": true
-            }
+            "time": "2026-12-23T19:03:48+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
