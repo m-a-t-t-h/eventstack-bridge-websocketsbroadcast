@@ -1,6 +1,6 @@
 {
   "name":              "m-a-t-t-h/eventstack-websockets-broadcast",
-  "version":           "0.1.1",
+  "version":           "0.1.3",
   "authors":           [
     {
       "name":  "Matt Hoskison",
