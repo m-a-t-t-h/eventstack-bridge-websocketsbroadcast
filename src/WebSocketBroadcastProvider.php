@@ -2,7 +2,7 @@
 
 use Illuminate\Support\ServiceProvider;
 use Matth\EventStack\Common\Services\UsesRabbitMq;
-use Matth\EventStack\Bridge\WebSocketBroadcast\Commands\WebsocketBridgeListener;
+use Matth\EventStack\Bridge\WebSocketBroadcast\Commands\ListenBridgeBroadcastToWebsockets;
 
 /**
  * The WebSocketBroadcast package listens for messages on a stream and broadcasts them via websockets
@@ -15,7 +15,7 @@ class WebSocketBroadcastProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([
-                WebsocketBridgeListener::class
+                ListenBridgeBroadcastToWebsockets::class
             ]);
         }
     }
