@@ -27,9 +27,9 @@ class ListenBridgeBroadcastToWebsockets extends ArtisanListener
             exit(1);
         }
         if ($queue && $stream) {
-            $this->error("Can specify only one of --stream= or --queue=");
-            exit(1);
+            $stream = null;
         }
+
         if ($queue) {
             $this->info("Listening for messages on queue $queue");
             $source = new Queue($queue);
@@ -42,32 +42,28 @@ class ListenBridgeBroadcastToWebsockets extends ArtisanListener
         $this->source = $source;
     }
 
+    /**
+     * @throws \Throwable
+     * @throws ReverbServerDown
+     */
     protected function onMessage(array $headers, mixed $payload, string $hostname)
     {
-        $content_type = "text/plain";
-        if (array_key_exists("content_type", $headers)) {
-            $content_type = $headers["content_type"];
-            switch ($content_type) {
-                case "application/json":
-                    if ($this->option("nojson")) return;
-                    break;
-            }
-        }
+        $is_logged = FALSE;
         try {
-            event(new RabbitMqLogMessageEvent($content_type, $payload, $headers));
+            event(new RabbitMqLogMessageEvent($headers, $payload));
+        }
+        catch (ReverbServerDown $e) {
+            //if (++$is_logged % 10 === 0)
+                self::printpid("Reverb server down. Sleeping.");
         }
         catch (\Throwable $e) {
-            if (Str::contains($e->getMessage(), "cURL error 7: Failed to connect to")) {
-                $this->warn("Could not talk to reverb server");
-                throw new ReverbServerDown();
-            }
+            if (Str::contains($e->getMessage(), "cURL error 7: Failed to connect to")) throw new ReverbServerDown();
             throw $e;
         }
     }
 
     protected function onLoopRestart(): bool
     {
-        ArtisanListener::printpid("WebsocketBridgeListener: onLoopRestart");
         return FALSE;
     }
 }
